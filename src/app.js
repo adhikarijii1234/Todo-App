@@ -1,6 +1,6 @@
 const express = require("express");
 const cors = require("cors");
-const {User} = require("../models/user");
+const User = require("../models/user");
 const jwt = require("jsonwebtoken");
 const authMiddleware = require("../middleware/auth");
 const Todo = require("../models/todo");
@@ -11,7 +11,7 @@ app.use(cors());
 app.use(express.json());
 
 
-app.post("/signup", async function(req,res){
+app.post("/singup", async function(req,res){
     try{
         const { email, firstName, lastName, phoneNumber, password } = req.body;
 
@@ -29,9 +29,11 @@ app.post("/signup", async function(req,res){
         });
 
     } catch(e){
-        res.status(403).json({
-            message : "Something Wrong"
-        })
+        console.log("SIGNUP ERROR:", e);
+
+        res.status(500).json({
+            message: e.message
+        });
     }
 
 
